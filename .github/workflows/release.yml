@@ -58,6 +58,11 @@ jobs:
           set -eu
           docker run --rm \
             --cap-drop=ALL \
+            --cap-add=CHOWN \
+            --cap-add=DAC_OVERRIDE \
+            --cap-add=FOWNER \
+            --cap-add=SETUID \
+            --cap-add=SETGID \
             --security-opt=no-new-privileges \
             -e VERSION \
             -v "$PWD/dist:/dist:ro" \
